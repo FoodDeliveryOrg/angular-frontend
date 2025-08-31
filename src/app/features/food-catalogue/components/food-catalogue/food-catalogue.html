@@ -1,0 +1,35 @@
+
+<div class="restaurant-details">
+    <div class="restaurant-header">
+        @if (foodItemResponse.restaurant) {
+            <h2>{{ foodItemResponse.restaurant.name }}</h2>
+        }
+        <button class="checkout-button" (click)="onCheckOut()">
+            <i class="fas fa-shopping-cart"></i>
+            Checkout
+        </button>
+    </div>
+    @if(foodItemResponse.restaurant){
+        <p>{{foodItemResponse.restaurant.restaurantDescription}}</p>
+    }
+
+    <h2>Food Menu</h2>
+    <div class="food-list">
+        @for (foodItem of foodItemResponse.foodItemList; track foodItem.id) {
+            <div class="food-item">
+                <div class="food-details">
+                    <div class="food-name">{{foodItem.itemName}}</div>
+                    <div class="food-price">&#x20b9; {{foodItem.price}}</div>
+                </div>
+                <div class="food-quantity">
+                    @if (foodItem.quantity > 0) {
+                        <button class="minus-button" (click)="decrement(foodItem)">-</button>
+                    }
+                    <div class="quantity-label">{{foodItem.quantity}}</div>
+                    <button class="plus-button" (click)="increment(foodItem)">+</button>
+                </div>
+            </div>            
+        }
+    </div>
+
+</div>
